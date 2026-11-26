@@ -3,460 +3,461 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trabalho sobre Tabelas HTML - Colspan e Rowspan</title>
+    <title>Serviços Mecânicos e Viver Serra</title>
     <style>
         body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
             font-family: Arial, Helvetica, sans-serif;
-            margin: 20px;
-            background-color: #f5f5f5;
-            color: #333;
-        }
-        h1 {
-            color: #1a1a1a;
-            border-bottom: 3px solid #0066cc;
-            padding-bottom: 8px;
-            margin-top: 40px;
-        }
-        h1:first-of-type {
-            margin-top: 10px;
-        }
-        table {
-            border-collapse: collapse;
-            margin: 15px 0 30px 0;
-            background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        th, td {
-            border: 1px solid #333;
-            padding: 8px 12px;
+            font-size: 1.4rem;
+            color: #222;
+            margin: 40px 0 15px 0;
             text-align: center;
         }
-        .titulo-amarelo {
-            background-color: #ffeb3b;
-            font-weight: bold;
+
+        table {
+            border: 2px outset #888;
+            border-spacing: 3px;
+            background-color: #e6e6e6;
+            margin: 0 auto 20px auto;
         }
-        .cabecalho-azul {
-            background-color: #64b5f6;
-            font-weight: bold;
+
+        th, td {
+            border: 1px inset #888;
+            padding: 6px 12px;
+            font-size: 1rem;
+            color: #000;
         }
-        .mes-verde {
-            background-color: #a5d6a7;
-            font-weight: bold;
-        }
-        .serie-amarela {
-            background-color: #ffeb3b;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-        .ano-azul {
-            background-color: #64b5f6;
-            font-weight: bold;
-        }
-        .ano-verde {
-            background-color: #81c784;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-        .ano-amarelo {
-            background-color: #ffeb3b;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-        .titulo-vermelho {
-            background-color: #e53935;
-            color: white;
-            font-weight: bold;
-        }
-        .local-laranja {
-            background-color: #ff9800;
-            color: white;
-            font-weight: bold;
-        }
-        .apart-amarelo {
-            background-color: #ffeb3b;
-            font-weight: bold;
-        }
-        .lazer-amarelo {
-            background-color: #ffeb3b;
-        }
-        .pronto-laranja {
-            background-color: #ff9800;
-            color: white;
-            font-weight: bold;
-        }
-        .servico-verde {
-            background-color: #4caf50;
-            color: white;
-            font-weight: bold;
-        }
-        .veiculo-escuro {
-            background-color: #1b5e20;
-            color: white;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-        .cabecalho-cinza {
-            background-color: #9e9e9e;
-            color: white;
-            font-weight: bold;
-        }
+
         caption {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: #111;
             font-weight: bold;
-            font-size: 1.1em;
-            margin-bottom: 8px;
         }
-        .ficha-tecnica td {
-            text-align: left;
+
+        /* Classes de alinhamento */
+        .centro { text-align: center; }
+        .esq { text-align: left; }
+        .dir { text-align: right; }
+        .negrito { font-weight: bold; }
+
+        /* Cores gerais */
+        .amarelo {
+            background-color: #e6e600;
+            font-weight: bold;
+            text-align: center;
+        }
+        .azul {
+            background-color: #5b9bd5;
+            font-weight: bold;
+            text-align: center;
+        }
+        .verde {
+            background-color: #548235;
+            font-weight: bold;
+            text-align: center;
+        }
+        .verde-claro {
+            background-color: #a9d08e;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Tabela 8 - Serviços Mecânicos */
+        .verde-titulo {
+            background-color: #00b050;
+            color: #000;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .verde-nacionais {
+            background-color: #2e8b57;
+            color: #000;
+            font-weight: bold;
+            text-align: center;
+        }
+        .cinza-cabecalho {
+            background-color: #a6a6a6;
+            color: #000;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Tabela 9 - Viver Serra */
+        .vermelho-titulo {
+            background-color: #c00000;
+            color: #000;
+            font-weight: bold;
+            text-align: center;
+        }
+        .laranja {
+            background-color: #d2691e;
+            color: #000;
+        }
+
+        /* Tabela 7 - Ficha técnica */
+        .titulo-ficha {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.25rem;
+            font-weight: bold;
+            padding: 8px;
+            text-align: center;
+        }
+        .celula-foto {
+            width: 225px;
+            padding: 3px;
+        }
+        .celula-foto img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .celula-texto {
+            text-align: justify;
+            font-size: 0.85rem;
+            line-height: 1.32;
+            padding: 8px 10px;
             vertical-align: top;
-        }
-        .descricao {
-            font-size: 0.9em;
-            line-height: 1.4;
-        }
-        p.instrucao {
-            background: #e3f2fd;
-            padding: 10px;
-            border-left: 4px solid #2196f3;
         }
     </style>
 </head>
 <body>
 
-    <h1>tabela 1 - Vendas março e fevereiro 2010</h1>
-   
+    <!-- TRABALHO 1 -->
+    <h2>TRABALHO 1</h2>
     <table>
         <tr>
-            <th colspan="2" class="titulo-amarelo">Vendas março 2010</th>
+            <th colspan="2" class="amarelo">Vendas março 2010</th>
         </tr>
         <tr>
-            <th class="cabecalho-azul">Carro</th>
-            <th class="cabecalho-azul">Unidades</th>
+            <th class="azul">Carro</th>
+            <th class="azul">Unidades</th>
         </tr>
         <tr>
-            <td>Gol</td>
-            <td>250.000</td>
+            <td class="esq">Gol</td>
+            <td class="esq">250.000</td>
         </tr>
         <tr>
-            <td>Uno</td>
-            <td>123.000</td>
+            <td class="esq">Uno</td>
+            <td class="esq">123.000</td>
+        </tr>
+
+        <tr>
+            <th colspan="2" class="amarelo">Vendas fev. 2010</th>
+        </tr>
+        <tr>
+            <th class="azul">Carro</th>
+            <th class="azul">Unidades</th>
+        </tr>
+        <tr>
+            <td class="esq">Gol</td>
+            <td class="esq">250.000</td>
+        </tr>
+        <tr>
+            <td class="esq">Uno</td>
+            <td class="esq">123.000</td>
         </tr>
     </table>
 
+    <!-- TRABALHO 2 -->
+    <h2>TRABALHO 2</h2>
     <table>
         <tr>
-            <th colspan="2" class="titulo-amarelo">Vendas fev. 2010</th>
+            <th colspan="3" class="amarelo">Vendas de Carros</th>
         </tr>
         <tr>
-            <th class="cabecalho-azul">Carro</th>
-            <th class="cabecalho-azul">Unidades</th>
+            <th colspan="2" class="verde-claro">Março</th>
+            <th class="verde-claro">2010</th>
         </tr>
         <tr>
-            <td>Gol</td>
-            <td>250.000</td>
+            <th class="azul">Carro</th>
+            <th class="azul">Unidades</th>
+            <th class="azul">Montadora</th>
         </tr>
         <tr>
-            <td>Uno</td>
-            <td>123.000</td>
+            <td class="esq">Gol</td>
+            <td class="esq">250.000</td>
+            <td class="esq">VW</td>
+        </tr>
+        <tr>
+            <td class="esq">Celta</td>
+            <td class="esq">190.000</td>
+            <td class="esq">GM</td>
+        </tr>
+        <tr>
+            <td class="esq">Uno</td>
+            <td class="esq">123.000</td>
+            <td class="esq">Fiat</td>
+        </tr>
+
+        <tr>
+            <th colspan="2" class="verde-claro">Fevereiro</th>
+            <th class="verde-claro">2010</th>
+        </tr>
+        <tr>
+            <th class="azul">Carro</th>
+            <th class="azul">Unidades</th>
+            <th class="azul">Montadora</th>
+        </tr>
+        <tr>
+            <td class="esq">Gol</td>
+            <td class="esq">230.000</td>
+            <td class="esq">VW</td>
+        </tr>
+        <tr>
+            <td class="esq">Celta</td>
+            <td class="esq">189.000</td>
+            <td class="esq">GM</td>
+        </tr>
+        <tr>
+            <td class="esq">Uno</td>
+            <td class="esq">114.000</td>
+            <td class="esq">Fiat</td>
         </tr>
     </table>
 
-    <h1>tabela 2 - Vendas de Carros (Março e Fevereiro 2010)</h1>
-
-    <table>
-        <tr>
-            <th colspan="3" class="titulo-amarelo">Vendas de Carros</th>
-        </tr>
-        <tr>
-            <th colspan="2" class="mes-verde">Março</th>
-            <th class="mes-verde">2010</th>
-        </tr>
-        <tr>
-            <th class="cabecalho-azul">Carro</th>
-            <th class="cabecalho-azul">Unidades</th>
-            <th class="cabecalho-azul">Montadora</th>
-        </tr>
-        <tr>
-            <td>Gol</td>
-            <td>250.000</td>
-            <td>VW</td>
-        </tr>
-        <tr>
-            <td>Celta</td>
-            <td>190.000</td>
-            <td>GM</td>
-        </tr>
-        <tr>
-            <td>Uno</td>
-            <td>123.000</td>
-            <td>Fiat</td>
-        </tr>
-        <tr>
-            <th colspan="2" class="mes-verde">Fevereiro</th>
-            <th class="mes-verde">2010</th>
-        </tr>
-        <tr>
-            <th class="cabecalho-azul">Carro</th>
-            <th class="cabecalho-azul">Unidades</th>
-            <th class="cabecalho-azul">Montadora</th>
-        </tr>
-        <tr>
-            <td>Gol</td>
-            <td>230.000</td>
-            <td>VW</td>
-        </tr>
-        <tr>
-            <td>Celta</td>
-            <td>189.000</td>
-            <td>GM</td>
-        </tr>
-        <tr>
-            <td>Uno</td>
-            <td>114.000</td>
-            <td>Fiat</td>
-        </tr>
-    </table>
-
-    <h1>tabela 3 - Campeonato Brasileiro (Série A)</h1>
-
-    <table>
-        <caption>Campeonato Brasileiro</caption>
-        <tr>
-            <th rowspan="4" class="serie-amarela">Série A</th>
-            <th class="cabecalho-azul">Time</th>
-            <th class="cabecalho-azul">Pontos</th>
-        </tr>
-        <tr>
-            <td>flamengo</td>
-            <td>80</td>
-        </tr>
-        <tr>
-            <td>Juventude</td>
-            <td>40</td>
-        </tr>
-        <tr>
-            <td>internacional</td>
-            <td>30</td>
-        </tr>
-    </table>
-
-    <h1>tabela 4 - Campeonato Brasileiro (Série A e B)</h1>
-
+    <!-- TABELA 3 -->
+    <h2>TABELA 3</h2>
     <table>
         <caption>Campeonato Brasileiro</caption>
         <tr>
-            <th rowspan="4" class="serie-amarela">Série A</th>
-            <th class="cabecalho-azul">Time</th>
-            <th class="cabecalho-azul">Pontos</th>
+            <th rowspan="4" class="amarelo">Serie A</th>
+            <th class="azul">Time</th>
+            <th class="azul">Pontos</th>
         </tr>
         <tr>
-            <td>flamengo</td>
-            <td>80</td>
+            <td class="esq">Internacional</td>
+            <td class="esq">50</td>
         </tr>
         <tr>
-            <td>Juventude</td>
-            <td>40</td>
+            <td class="esq">Juventude</td>
+            <td class="esq">40</td>
         </tr>
         <tr>
-            <td>internacional</td>
-            <td>30</td>
-        </tr>
-        <tr>
-            <th rowspan="4" class="serie-amarela">Série B</th>
-            <th class="cabecalho-azul">Time</th>
-            <th class="cabecalho-azul">Pontos</th>
-        </tr>
-        <tr>
-            <td>Grêmio</td>
-            <td>50</td>
-        </tr>
-        <tr>
-            <td>Corinthians</td>
-            <td>40</td>
-        </tr>
-        <tr>
-            <td>operario</td>
-            <td>30</td>
+            <td class="esq">Flamengo</td>
+            <td class="esq">30</td>
         </tr>
     </table>
 
-    <h1>tabela 5 - Vendas Trimestrais</h1>
+    <!-- TABELA 4 -->
+    <h2>TABELA 4</h2>
+    <table>
+        <caption>Campeonato Brasileiro</caption>
+        <tr>
+            <th rowspan="4" class="amarelo">Serie A</th>
+            <th class="azul">Time</th>
+            <th class="azul">Pontos</th>
+        </tr>
+        <tr>
+            <td class="esq">Internacional</td>
+            <td class="esq">50</td>
+        </tr>
+        <tr>
+            <td class="esq">Juventude</td>
+            <td class="esq">40</td>
+        </tr>
+        <tr>
+            <td class="esq">Flamengo</td>
+            <td class="esq">30</td>
+        </tr>
 
+        <tr>
+            <th rowspan="4" class="amarelo">Serie B</th>
+            <th class="azul">Time</th>
+            <th class="azul">Pontos</th>
+        </tr>
+        <tr>
+            <td class="esq">Grêmio</td>
+            <td class="esq">50</td>
+        </tr>
+        <tr>
+            <td class="esq">Corinthians</td>
+            <td class="esq">40</td>
+        </tr>
+        <tr>
+            <td class="esq">Flamengo</td>
+            <td class="esq">30</td>
+        </tr>
+    </table>
+
+    <!-- TABELA 5 -->
+    <h2>TABELA 5</h2>
     <table>
         <tr>
-            <th colspan="4" class="ano-azul">Vendas Trimestrais</th>
+            <th colspan="4" class="azul">Vendas Trimestrais</th>
         </tr>
         <tr>
-            <th rowspan="3" class="ano-amarelo">2010</th>
-            <td>144.000</td>
-            <th rowspan="3" class="ano-verde">2009</th>
-            <td>188.000</td>
+            <th rowspan="3" class="amarelo">2010</th>
+            <td class="centro">144.000</td>
+            <th rowspan="3" class="verde">2009</th>
+            <td class="centro">188.000</td>
         </tr>
         <tr>
-            <td>139.580</td>
-            <td>179.580</td>
+            <td class="centro">139.580</td>
+            <td class="centro">179.580</td>
         </tr>
         <tr>
-            <td>254.900</td>
-            <td>298.500</td>
+            <td class="centro">254.900</td>
+            <td class="centro">298.500</td>
         </tr>
     </table>
 
-    <h1>tabela 6 - Visitas mensais</h1>
-
+    <!-- TABELA 6 -->
+    <h2>TABELA 6</h2>
     <table>
         <tr>
-            <th colspan="3" class="ano-azul">Visitas mensais</th>
+            <th colspan="3" class="azul">Visitas mensais</th>
         </tr>
         <tr>
-            <th rowspan="5" class="ano-amarelo">2010</th>
-            <td colspan="2">144.000</td>
+            <th rowspan="5" class="amarelo">2010</th>
+            <td colspan="2" class="centro">144.000</td>
         </tr>
         <tr>
-            <td colspan="2">139.580</td>
+            <td colspan="2" class="centro">139.580</td>
         </tr>
         <tr>
-            <td colspan="2">254.900</td>
+            <td colspan="2" class="centro">254.900</td>
         </tr>
         <tr>
-            <th>Média</th>
-            <th>Períodos</th>
+            <th class="centro">Média</th>
+            <th class="centro">Períodos</th>
         </tr>
         <tr>
-            <td>201.000</td>
-            <td>3</td>
+            <td class="centro">201.000</td>
+            <td class="centro">3</td>
         </tr>
     </table>
-  
-    <h1>tabela 7 - ficha tecnica</h1>
 
-    <table class="ficha-tecnica" border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%; max-width:700px;">
+    <!-- TABELA 7 -->
+    <h2>TABELA 7</h2>
+    <table style="max-width: 620px;">
         <tr>
-            <th colspan="3" style="background-color:#333; color:white; padding:10px;">Ficha técnica</th>
+            <th colspan="3" class="titulo-ficha">Ficha técnica</th>
         </tr>
         <tr>
-            <td rowspan="6" style="width:200px; background:#eee; text-align:center; vertical-align:top; padding:10px;">
-                <img src="https://car-images.bauersecure.com/wp-images/5642/vwpologti2010_1.jpg" 
-                     alt="Polo GTI" 
-                     style="max-width:180px; height:auto; border-radius:4px;">
-                <br>
-                <small><strong>Polo GTI</strong></small>
-                
-                <div style="margin-top:15px; text-align:left; font-size:13px; line-height:1.4; background:#f9f9f9; padding:10px; border-radius:4px;">
-                    O novo hatch da VW deve chegar à Europa em 2009 e sua versão esportiva vem um ano depois. 
-                    O modelo deve utilizar a plataforma PQ25. A versão atual utiliza a PQ 24, que também equipa 
-                    nossos Gol e Fox. A nova plataforma já é utilizada no espanhol Seat Ibiza. Também graças à 
-                    PQ25 os brasileiros receberam o conjunto de suspensão dianteira do novo Gol. O motor que 
-                    equipará o novo Polo GTI deve ser um 1.4 turbo TSI (com injeção direta de combustível) a 
-                    gasolina e que produz 180 cv de potência. E não é só este número que impressiona: a 
-                    expectativa é de que o propulsor deve entregar um consumo de cerca de 14,2 km/l.
-                </div>
+            <td rowspan="2" class="celula-foto">
+                <img src="https://car-images.bauersecure.com/wp-images/5642/vwpologti2010_1.jpg" alt="Polo GTI">
             </td>
-            <th>Nome</th>
-            <td>Polo GTI</td>
+            <td style="width: 210px;">Nome</td>
+            <td style="width: 170px;">Polo GTI</td>
         </tr>
         <tr>
-            <th>Valor:</th>
+            <td>Valor:</td>
             <td>99 800 reais</td>
         </tr>
         <tr>
-            <th>Garantia</th>
+            <td rowspan="4" class="celula-texto">
+                O novo hatch da VW deve chegar à Europa em 2009 e sua versão esportiva vem um ano depois. 
+                O modelo deve utilizar a plataforma PQ25. A versão atual (foto) utiliza a PQ 24, que também 
+                equipa nossos Gol e Fox. A nova plataforma já é utilizada no espanhol Seat Ibiza. Também graças 
+                à PQ25 os brasileiros receberam o conjunto de suspensão dianteira do novo Gol. O motor que equipará 
+                o novo Polo GTI deve ser um 1.4 turbo TSI (com injeção direta de combustível) a gasolina e que 
+                produz 180 cv de potência. E não é só este número que impressiona: a expectativa é de que o 
+                propulsor deve entregar um consumo de cerca de 14,2 km/l.
+            </td>
+            <td>Garantia</td>
             <td>1 ano sem limite de km</td>
         </tr>
         <tr>
-            <th>Consumo Cidade</th>
+            <td>Consumo Cidade</td>
             <td>9,7</td>
         </tr>
         <tr>
-            <th>Consumo estrada (km/l)</th>
+            <td>Consumo estrada (km/l)</td>
             <td>13,1</td>
         </tr>
         <tr>
-            <th>Tanque de combustível/autonomia</th>
+            <td>Tanque de combustivel/autonomia</td>
             <td>45 / 589,5</td>
         </tr>
     </table>
 
-    <h1>Tabela 8 - Serviços Mecânicos</h1>
-
+    <!-- TABELA 8 -->
+    <h2>TABELA 8</h2>
     <table>
         <tr>
-            <th colspan="4" class="servico-verde">Tabela de Serviços Mecânicos</th>
+            <th colspan="5" class="verde-titulo">Tabela de Serviços Mecânicos</th>
         </tr>
         <tr>
-            <th class="cabecalho-cinza">Veículos</th>
-            <th class="cabecalho-cinza">Serviço</th>
-            <th class="cabecalho-cinza">Tempo Previsto</th>
-            <th class="cabecalho-cinza">Valor</th>
+            <th rowspan="5" class="verde-nacionais">Nacionais</th>
+            <th class="cinza-cabecalho">Veículos</th>
+            <th class="cinza-cabecalho">Serviço</th>
+            <th class="cinza-cabecalho">Tempo Previsto</th>
+            <th class="cinza-cabecalho">Valor</th>
         </tr>
         <tr>
-            <th rowspan="4" class="veiculo-escuro">Nacionais</th>
-            <td>Caminhonete S10</td>
-            <td>Suspensão</td>
-            <td>3 horas e 25 minutos</td>
-            <td>350,00</td>
+            <td class="esq">Caminhonete S10</td>
+            <td class="esq">Suspensão</td>
+            <td class="centro">3 horas e 25 minutos</td>
+            <td class="dir">350,00</td>
         </tr>
         <tr>
-            <td>Caminhonete Ranger</td>
-            <td>Freio</td>
-            <td>3 horas e 45 minutos</td>
-            <td>200,00</td>
+            <td class="esq">Caminhonete Ranger</td>
+            <td class="esq">Freio</td>
+            <td class="centro">3 horas e 45 minutos</td>
+            <td class="dir">200,00</td>
         </tr>
         <tr>
-            <td>Caminhonete Hilux</td>
-            <td>Troca de Bateria</td>
-            <td>30 minutos</td>
-            <td>25,00</td>
+            <td class="esq">Caminhonete Hilux</td>
+            <td class="esq">Troca de Bateria</td>
+            <td class="centro">30 minutos</td>
+            <td class="dir">25,00</td>
         </tr>
         <tr>
-            <td>Caminhonete D10</td>
-            <td>Alinhamento</td>
-            <td>1 hora e 40 minutos</td>
-            <td>220,00</td>
+            <td class="esq">Caminhonete D10</td>
+            <td class="esq">Alinhamento</td>
+            <td class="centro">1 hora e 40 minutos</td>
+            <td class="dir">220,00</td>
         </tr>
     </table>
 
-    <h1>tabela 9 - Venha Morar em Nossos Belos Residenciais – Viver Serra</h1>
-
+    <!-- TABELA 9 -->
+    <h2>TABELA 9</h2>
     <table>
         <tr>
-            <th colspan="7" class="titulo-vermelho">Venha Morar em Nossos Belos Residenciais - Viver Serra</th>
+            <th colspan="7" class="vermelho-titulo">Venha Morar em Nossos Belos Residenciais - Viver Serra</th>
         </tr>
         <tr>
-            <th class="apart-amarelo">Apartamentos</th>
-            <th class="local-laranja">Localização</th>
-            <th class="local-laranja">Laranjeiras - 4 min.</th>
-            <th class="local-laranja">Manguinhos- 2 min.</th>
-            <th class="local-laranja">Vitoria- 8 min.</th>
-            <th colspan="2" class="local-laranja">&nbsp;</th>
+            <th colspan="3" class="amarelo esq">Apartamentos</th>
+            <th class="laranja esq">Localização</th>
+            <td class="laranja esq">Laranjeiras -<br>4 min.</td>
+            <td class="laranja esq">Manguinhos-<br>2 min.</td>
+            <td class="laranja esq">Vitoria- 8 min.</td>
         </tr>
         <tr>
-            <td>2 Quartos</td>
-            <td>3 Quartos</td>
-            <td>4 Quartos</td>
-            <td colspan="4" class="pronto-laranja" style="text-align:center;">Corretor On-Line</td>
+            <td class="amarelo centro">2<br>Quartos</td>
+            <td class="amarelo centro">3<br>Quartos</td>
+            <td class="amarelo centro">4<br>Quartos</td>
+            <th colspan="4" class="laranja centro">Corretor On-Line</th>
         </tr>
         <tr>
-            <td>1 Suíte</td>
-            <td>2 Suíte</td>
-            <td>3 Suítes</td>
-            <td>3333-2333</td>
-            <td>9999-9969</td>
-            <td>8888-8868</td>
-            <td>8111-1169</td>
+            <td class="amarelo centro">1 Suíte</td>
+            <td class="amarelo centro">2 Suíte</td>
+            <td class="amarelo centro">3<br>Suítes</td>
+            <td class="laranja centro">3333-2333</td>
+            <td class="laranja centro">9999-9969</td>
+            <td class="laranja centro">8888-8868</td>
+            <td class="laranja centro">8111-1169</td>
         </tr>
         <tr>
-            <th class="lazer-amarelo">Lazer</th>
-            <td colspan="2" class="lazer-amarelo">Piscina, Salão de Festas, Quadra Poliesportivas</td>
-            <td colspan="2" class="pronto-laranja">Pronto Para Morar</td>
-            <td colspan="2" class="pronto-laranja">LANÇAMENTO</td>
+            <th class="amarelo esq">Lazer</th>
+            <td colspan="2" class="amarelo esq">Piscina, Salão<br>de Festas,<br>Quadra<br>Poliesportivas</td>
+            <th colspan="3" class="laranja centro">Pronto Para Morar</th>
+            <th class="laranja centro">LANÇAMENTO</th>
         </tr>
     </table>
-
-    <hr>
-    <p style="text-align:center; color:#666; font-size:0.9em;">
-        rodapeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.gabriel.andrade.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee<br>
-       
-    </p>
 
 </body>
 </html>
